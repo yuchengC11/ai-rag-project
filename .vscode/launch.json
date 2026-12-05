@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "启动后端 (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/venv/Scripts/python.exe",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "命令行问答 (chat.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/chat.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/venv/Scripts/python.exe",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "重建向量索引 (build_index.py)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/build_index.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/venv/Scripts/python.exe",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "启动前端 (npm dev)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/web",
+      "serverReadyAction": {
+        "pattern": "Local:.*http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:${0}",
+        "action": "openExternally"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "同时启动前后端",
+      "configurations": ["启动后端 (FastAPI)", "启动前端 (npm dev)"]
+    }
+  ]
+}
